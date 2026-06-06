@@ -1,0 +1,67 @@
+# Simple Calculator
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        print("Error! Can't divide by zero.")
+        return None
+    return a / b
+
+def calculator():
+    print("====== Simple Calculator ======")
+    print("Operations: +, -, *, /")
+    print("Type 'exit' to quit")
+    print("================================\n")
+
+    while True:
+        user_input = input("Enter calculation (e.g. 5 + 3): ").strip()
+
+        if user_input.lower() == 'exit':
+            print("Bye!")
+            break
+
+        # split the input
+        parts = user_input.split()
+
+        if len(parts) != 3:
+            print("Invalid input. Try something like: 10 + 5\n")
+            continue
+
+        try:
+            num1 = float(parts[0])
+            operator = parts[1]
+            num2 = float(parts[2])
+        except ValueError:
+            print("Please enter valid numbers.\n")
+            continue
+
+        result = None
+
+        if operator == '+':
+            result = add(num1, num2)
+        elif operator == '-':
+            result = subtract(num1, num2)
+        elif operator == '*':
+            result = multiply(num1, num2)
+        elif operator == '/':
+            result = divide(num1, num2)
+        else:
+            print(f"Unknown operator '{operator}'. Use +, -, *, /\n")
+            continue
+
+        if result is not None:
+            # show int if result is whole number
+            if result == int(result):
+                print(f"Result: {int(result)}\n")
+            else:
+                print(f"Result: {result}\n")
+
+calculator()
